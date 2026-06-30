@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuck Planner</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div class="app">
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="brand">
+        <img src="assets/chuck-logo-round-white.png" alt="Chuck Studios" />
+        <span>PLANNER</span>
+      </div>
+      <input class="title-input" id="docTitle" placeholder="Untitled planning" />
+      <div class="spacer"></div>
+      <button id="btnDraft" class="accent">✦ Draft from notes</button>
+      <div class="tb-divider"></div>
+      <div class="tb-group">
+        <button id="btnNew">New</button>
+        <button id="btnLibrary">Open…</button>
+        <button id="btnSave">Save</button>
+      </div>
+      <div class="tb-divider"></div>
+      <div class="menu" id="optionsMenu">
+        <button id="btnOptions">⚙ Options</button>
+        <div class="menu-pop panel">
+          <div class="field"><label>Schedule label</label>
+            <select id="optScheduleWord">
+              <option>SCHEDULE</option>
+              <option>PRODUCTION SCHEDULE</option>
+            </select></div>
+          <div class="field"><label>Year</label><input type="text" id="optYear" /></div>
+        </div>
+      </div>
+      <div class="menu" id="exportMenu">
+        <button class="primary" id="btnExport">Export ▾</button>
+        <div class="menu-pop">
+          <button id="btnExportPdf">PDF <span>print-ready</span></button>
+          <button id="btnExportXlsx">Excel <span>.xlsx, editable</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <!-- Editor -->
+      <div class="editor" id="editor"><!-- built by JS --></div>
+
+      <!-- Drag to resize the editor -->
+      <div class="resizer" id="resizer" title="Drag to resize"></div>
+
+      <!-- Preview -->
+      <div class="preview" id="preview"><!-- document pages built by JS --></div>
+    </div>
+  </div>
+
+  <!-- Library modal -->
+  <div class="modal-back" id="libModal">
+    <div class="modal">
+      <button class="close-x" data-close>&times;</button>
+      <h2>Your plannings</h2>
+      <div class="sub">Saved on this Mac. Open one to edit &amp; re-version it.</div>
+      <div id="libList"></div>
+      <div style="margin-top:14px; display:flex; gap:8px;">
+        <button class="add-btn" id="btnImport" style="width:auto; padding:8px 14px;">Import .json…</button>
+        <input type="file" id="importFile" accept="application/json" style="display:none" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Draft-from-notes modal -->
+  <div class="modal-back" id="draftModal">
+    <div class="modal">
+      <button class="close-x" data-dclose>&times;</button>
+      <h2>Draft from meeting notes</h2>
+      <div class="sub">Paste your notes (or drop a .txt file). AI creates a first-draft planning — details, milestones and phases — that you can then refine.</div>
+      <textarea id="notesInput" rows="11" placeholder="Paste meeting notes here…"></textarea>
+      <div class="draft-actions">
+        <button class="add-btn" id="btnNotesFile" style="width:auto; padding:8px 14px;">Upload .txt…</button>
+        <input type="file" id="notesFile" accept=".txt,.md,text/plain" style="display:none" />
+        <div style="flex:1"></div>
+        <button class="primary" id="btnGenerateDraft">Generate draft</button>
+      </div>
+      <div id="draftStatus" class="hint"></div>
+    </div>
+  </div>
+
+  <script src="js/holidays.js"></script>
+  <script src="js/xlsx-writer.js"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>

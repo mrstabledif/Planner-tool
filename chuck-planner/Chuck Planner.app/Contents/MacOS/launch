@@ -1,0 +1,4 @@
+#!/bin/bash
+# Open the planner's index.html in the default browser.
+DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+open "$DIR/index.html"
